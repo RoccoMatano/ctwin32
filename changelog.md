@@ -21,6 +21,7 @@ to [Semantic Versioning].
 - gdi.EnumFontFamiliesEx
 - gdi.get_font_family_names
 - gdi.is_font_available
+- pemap.pemap.is_dll
 
 ### Fixed
 

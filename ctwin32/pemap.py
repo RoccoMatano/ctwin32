@@ -362,6 +362,12 @@ class pemap:
         host_arch = kernel.get_wow64_info(kernel.GetCurrentProcess())[0]
         return host_arch != self.file_hdr.Machine
 
+    ############################################################################
+
+    def is_dll(self):
+        IMAGE_FILE_DLL = 0x2000
+        return (self.file_hdr.Characteristics & IMAGE_FILE_DLL) != 0
+
 ################################################################################
 
 class API_SET_NAMESPACE(Struct):
