@@ -22,6 +22,8 @@ to [Semantic Versioning].
 - gdi.get_font_family_names
 - gdi.is_font_available
 - pemap.pemap.is_dll
+- gdi.GetCharWidth32
+- gdi.GetTextFace
 
 ### Fixed
 

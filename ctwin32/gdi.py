@@ -23,6 +23,7 @@ from .wtypes import (
     PRECT,
     PVOID,
     PWSTR,
+    string_buffer,
     Struct,
     UINT,
     WCHAR,
@@ -235,5 +236,36 @@ def is_font_available(facename, hdc=None):
     lf = LOGFONT(lfCharSet=DEFAULT_CHARSET, lfFaceName=facename)
     EnumFontFamiliesEx(hdc, lf, search, is_available)
     return bool(is_available)
+
+################################################################################
+
+_GetCharWidth32 = _gdi.fun_fact(
+    "GetCharWidth32W",
+    (BOOL, HANDLE, UINT, UINT, PINT)
+    )
+
+def GetCharWidth32(hdc, first, last):
+    if last < first:
+        first, last = last, first
+    widths = (INT * (last - first + 1))()
+    raise_on_zero(_GetCharWidth32(hdc, first, last, widths))
+    return [w for w in widths]
+
+################################################################################
+
+_GetTextFace = _gdi.fun_fact(
+    "GetTextFaceW",
+    (INT, HANDLE, INT, PWSTR)
+    )
+
+def GetTextFace(hdc):
+    size = 64
+    while True:
+        buf = string_buffer(size)
+        copied = _GetTextFace(hdc, size, buf)
+        raise_on_zero(copied)
+        if copied < size:
+            return buf.value
+        size *= 2
 
 ################################################################################
