@@ -67,7 +67,7 @@ See the [samples directory] for several instances of how ctwin32 can be used.
 
 While there is another Python module that does something very similar
 to ctwin32 ([pywin32-ctypes]), ctwin32 wraps significantly more API functions
-than pywin32-ctypes (as of December 2026: 449 / 21).
+than pywin32-ctypes (as of December 2026: 451 / 21).
 
 -----
 

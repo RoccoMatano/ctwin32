@@ -17,6 +17,7 @@ from .wtypes import (
     INT,
     LOGFONT,
     LONG,
+    PDWORD,
     PINT,
     PLOGFONT,
     POINTER,
@@ -267,5 +268,28 @@ def GetTextFace(hdc):
         if copied < size:
             return buf.value
         size *= 2
+
+################################################################################
+
+_AddFontMemResourceEx = _gdi.fun_fact(
+    "AddFontMemResourceEx",
+    (HANDLE, PVOID, DWORD, PVOID, PDWORD)
+    )
+
+def AddFontMemResourceEx(fnt_data):
+    num_fnts = DWORD(0)
+    hdl = _AddFontMemResourceEx(fnt_data, len(fnt_data), None, ref(num_fnts))
+    raise_on_zero(hdl * num_fnts.value) # neither must be zero
+    return hdl
+
+################################################################################
+
+_RemoveFontMemResourceEx = _gdi.fun_fact(
+    "RemoveFontMemResourceEx",
+    (BOOL, HANDLE)
+    )
+
+def RemoveFontMemResourceEx(hdl):
+    raise_on_zero(_RemoveFontMemResourceEx(hdl))
 
 ################################################################################
