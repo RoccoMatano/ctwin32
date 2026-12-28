@@ -24,8 +24,9 @@ to [Semantic Versioning].
 - pemap.pemap.is_dll
 - gdi.GetCharWidth32
 - gdi.GetTextFace
-- AddFontMemResourceEx
-- RemoveFontMemResourceEx
+- gdi.AddFontMemResourceEx
+- gdi.RemoveFontMemResourceEx
+- user.AllowSetForegroundWindow
 
 ### Fixed
 

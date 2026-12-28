@@ -1014,6 +1014,13 @@ SetForegroundWindow = _usr.fun_fact("SetForegroundWindow", (BOOL, HWND))
 
 ################################################################################
 
+AllowSetForegroundWindow = _usr.fun_fact(
+    "AllowSetForegroundWindow",
+    (BOOL, DWORD)
+    )
+
+################################################################################
+
 SetFocus = _usr.fun_fact("SetFocus", (HWND, HWND))
 
 ################################################################################
