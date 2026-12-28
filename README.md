@@ -14,7 +14,9 @@ is largely based on my needs and preferences.
 
 ctwin32 is not a replacement for [pywin32], although it serves that purpose
 for me (in conjunction with [comtypes]). Compared with pywin32 the coverage
-of ctwin32 is downright tiny.
+of ctwin32 is quite small (approx. 1/3). However, if you really want maximum
+coverage, you might as well install the whopping 175 MB from the
+[py-win32more] package.
 
 Here is an example of a classic ‘Hello world’ program:
 ```python
@@ -96,6 +98,7 @@ to use it on Windows only.
 [ctypes]: https://docs.python.org/3/library/ctypes.html
 [pywin32]: https://pypi.org/project/pywin32
 [comtypes]: https://pypi.org/project/comtypes
+[py-win32more]: https://github.com/ynkdir/py-win32more
 [samples directory]: https://github.com/RoccoMatano/ctwin32/tree/master/samples
 [pywin32-ctypes]: https://github.com/enthought/pywin32-ctypes
 [pip]: https://packaging.python.org/tutorials/installing-packages
