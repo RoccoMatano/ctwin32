@@ -157,30 +157,23 @@ def multi_str_from_ubuf(buf, size=-1):
 ################################################################################
 
 def cmdline_from_args(args):
-    BS = "\\"
     parts = []
     for arg in map(str, args):
-        bs_accu = []
         if parts:
             parts.append(" ")
-        if need_qmark := (" " in arg) or ("\t" in arg) or not arg:
+        if need_quote := not arg or any(c in " \t\n\v" for c in arg):
             parts.append('"')
-        for c in arg:
-            if c == BS:
-                bs_accu.append(c)
-            elif c == '"':
-                parts.append(BS * len(bs_accu) * 2)
-                bs_accu = []
-                parts.append(r'\"')
+        backslashes = 0
+        for char in arg:
+            if char == "\\":
+                backslashes += 1
             else:
-                if bs_accu:
-                    parts.extend(bs_accu)
-                    bs_accu = []
-                parts.append(c)
-        if bs_accu:
-            parts.extend(bs_accu)
-        if need_qmark:
-            parts.extend(bs_accu)
+                if char == '"':
+                    parts.extend("\\" * (backslashes + 1))
+                backslashes = 0
+            parts.append(char)
+        if need_quote:
+            parts.extend("\\" * backslashes)
             parts.append('"')
     return "".join(parts)
 
