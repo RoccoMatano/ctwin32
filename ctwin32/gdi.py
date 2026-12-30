@@ -250,7 +250,7 @@ def GetCharWidth32(hdc, first, last):
         first, last = last, first
     widths = (INT * (last - first + 1))()
     raise_on_zero(_GetCharWidth32(hdc, first, last, widths))
-    return [w for w in widths]
+    return list(widths)
 
 ################################################################################
 

@@ -100,6 +100,8 @@ def raise_on_err(err):
 
 def raise_on_hr(hr):
     if hr < 0:
+        if ((hr >> 16) & 0x1fff) == 7: # FACILITY_WIN32
+            hr &= 0xffff
         raise WinError(hr)
 
 ################################################################################
