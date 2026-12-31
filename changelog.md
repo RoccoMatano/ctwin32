@@ -27,6 +27,7 @@ to [Semantic Versioning].
 - gdi.AddFontMemResourceEx
 - gdi.RemoveFontMemResourceEx
 - user.AllowSetForegroundWindow
+- kuser_shared_data.get_ntddi_version
 
 ### Fixed
 

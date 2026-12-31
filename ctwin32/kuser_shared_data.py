@@ -156,6 +156,56 @@ def get_data():
 
 ################################################################################
 
+_WIN_10_11_SUB_VER_MAP = {
+    # Windows 10
+    10240: 0,  # 1507  WIN10
+    10586: 1,  # 1511  WIN10_TH2
+    14393: 2,  # 1607  WIN10_RS1
+    15063: 3,  # 1703  WIN10_RS2
+    16299: 4,  # 1709  WIN10_RS3
+    17134: 5,  # 1803  WIN10_RS4
+    17763: 6,  # 1809  WIN10_RS5
+    18362: 7,  # 1903  WIN10_19H1
+    18363: 8,  # 1909  WIN10_VB
+    19041: 9,  # 2004  WIN10_MN
+    19042: 10, # 20H2  WIN10_FE
+    19043: 11, # 21H1  WIN10_CO
+    19044: 12, # 21H2  WIN10_NI
+    19045: 13, # 22H2  WIN10_CU
+    # Windows 11
+    22000: 11, # 21H2  WIN10_CO
+    22621: 12, # 22H2  WIN10_NI
+    22631: 14, # 23H2  WIN11_ZN
+    26100: 16, # 24H2  WIN11_GE
+    26200: 17, # 25H2  WIN11_SE
+    26300: 17, # 26H2  WIN11_SE
+    28000: 18, # 26H1  WIN11_BR
+    # ???: 19, # 27H2  WIN11_??
+    }
+
+def get_ntddi_version():
+    # see reactos apitest.h
+    kusd = get_ref()
+    nt_maj, nt_min = kusd.NtMajorVersion, kusd.NtMinorVersion
+    if nt_maj >= 10:
+        build = kusd.NtBuildNumber
+        try:
+            sub_ver = _WIN_10_11_SUB_VER_MAP[build]
+        except KeyError:
+            build = max(
+                (b for b in _WIN_10_11_SUB_VER_MAP if b < build),
+                default=0
+                )
+            sub_ver = build and _WIN_10_11_SUB_VER_MAP[build]
+        sp = 0
+    else:
+        # don't bother with stuff that old (value of sp might be wrong)
+        sub_ver = 0
+        sp = 0
+    return  (nt_maj << 24) | (nt_min << 16) | (sp << 8) | sub_ver
+
+################################################################################
+
 def _validate():
     assert KUSER_SHARED_DATA.TickCountLowDeprecated.offset == 0x0
     assert KUSER_SHARED_DATA.TickCountMultiplier.offset == 0x4
@@ -242,5 +292,6 @@ def _demo():
     from ctwin32 import ns_from_struct # noqa: PLC0415
 
     pprint(ns_from_struct(get_ref()))
+    print(f"NTDDI: 0x{get_ntddi_version():08x}")
 
 ################################################################################
