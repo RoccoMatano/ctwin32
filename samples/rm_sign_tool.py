@@ -1,13 +1,13 @@
 ################################################################################
 #
-# Copyright 2021-2026 Rocco Matano
+# Copyright 2021-2027 Rocco Matano
 # SPDX-License-Identifier: MIT
 #
 ################################################################################
 
 import argparse
 from ctwin32.bcrypt import (
-    BCRYPT_ECDSA_P256_ALGORITHM,
+    BCRYPT_ECDSA_P384_ALGORITHM,
     BCRYPT_SHA256_ALGORITHM,
     BCRYPT_ECCPRIVATE_BLOB,
     BCRYPT_ECCPUBLIC_BLOB,
@@ -23,8 +23,8 @@ from ctwin32.bcrypt import (
 
 ################################################################################
 
-SIGN_ALGO      = BCRYPT_ECDSA_P256_ALGORITHM
-SIGN_ALGO_BITS = 256
+SIGN_ALGO      = BCRYPT_ECDSA_P384_ALGORITHM
+SIGN_ALGO_BITS = 384
 HASH_ALGORITHM = BCRYPT_SHA256_ALGORITHM
 BLOB_PRIVATE   = BCRYPT_ECCPRIVATE_BLOB
 BLOB_PUBLIC    = BCRYPT_ECCPUBLIC_BLOB
