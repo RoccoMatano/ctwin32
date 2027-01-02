@@ -41,7 +41,7 @@ from ctwin32.version import VS_FIXEDFILEINFO
 
 ################################################################################
 
-# See these pages from the `Old New Thing` (Raymond Chen) blog:
+# See these pages from the blog `Old New Thing` by Raymond Chen:
 # https://devblogs.microsoft.com/oldnewthing/20061220-15/?p=28653
 # https://devblogs.microsoft.com/oldnewthing/20061221-02/?p=28643
 # https://devblogs.microsoft.com/oldnewthing/20061222-00/?p=28623
@@ -144,8 +144,7 @@ LOLI_FLAGS = LOAD_LIBRARY_AS_DATAFILE | LOAD_LIBRARY_AS_IMAGE_RESOURCE
 def find_ver_res_in_file(fname):
     with suppress_winerr(*EXPECTED_ERR):
         with kernel.LoadLibraryEx(str(fname), LOLI_FLAGS) as hmod:
-            for name in kernel.get_resource_names(hmod, RT_VERSION):
-                addr, size = kernel.get_resource_info(hmod, name, RT_VERSION)
+            for _, addr, size in kernel.enum_resource_infos(hmod, RT_VERSION):
                 yield ctypes.string_at(addr, size)
 
 ################################################################################

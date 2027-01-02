@@ -1510,6 +1510,14 @@ def get_resource_info(hmod, name, typ):
 
 ################################################################################
 
+def enum_resource_infos(hmod, typ):
+    for name in get_resource_names(hmod, typ):
+        hrsc = FindResource(hmod, name, typ)
+        size = SizeofResource(hmod, hrsc)
+        yield name, LoadResource(hmod, hrsc), size
+
+################################################################################
+
 MESSAGE_RESOURCE_ANSI = 0
 MESSAGE_RESOURCE_UNICODE = 1
 MESSAGE_RESOURCE_UTF8 = 2
